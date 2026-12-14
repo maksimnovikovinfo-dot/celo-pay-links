@@ -57,7 +57,7 @@ export default function Home() {
 
     if (chainId !== celo.id) {
       try { switchChain({ chainId: celo.id }); return; } 
-      catch (error) { alert("Cambia a Celo Mainnet en tu billetera."); return; }
+      catch (error) { alert("Cambia a la red Celo en tu billetera."); return; }
     }
 
     try {
@@ -78,7 +78,7 @@ export default function Home() {
       setShowForm(false);
     } catch (error) {
       console.error(error);
-      alert("Error al preparar la transacción.");
+      alert("Error al preparar el cobro.");
     }
   };
 
@@ -91,16 +91,16 @@ export default function Home() {
           className="w-24 h-24 mx-auto mb-4 rounded-3xl shadow-lg object-cover" 
         />
         <h1 className="text-4xl font-bold mb-2 text-green-400">CeloPay Links</h1>
-        <p className="text-lg mb-6 text-gray-400">Crea enlaces de pago en USDC en la red Celo.</p>
+        <p className="text-lg mb-6 text-gray-300">
+          Cobra en dólares digitales al instante desde tu billetera.
+        </p>
 
         {isConnected ? (
           <div className="flex flex-col items-center gap-4 w-full">
             {!isMiniPay && (
-              <>
-                <p className="text-green-300 font-mono bg-gray-800 p-2 rounded text-sm">
-                  Conectado: {address?.slice(0, 6)}...{address?.slice(-4)}
-                </p>
-              </>
+              <p className="text-green-300 font-mono bg-gray-800 p-2 rounded text-sm">
+                Conectado: {address?.slice(0, 6)}...{address?.slice(-4)}
+              </p>
             )}
 
             {!showForm && !generatedLink ? (
@@ -108,13 +108,16 @@ export default function Home() {
                 onClick={() => setShowForm(true)}
                 className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors w-full"
               >
-                Crear nuevo enlace de pago
+                Crear nuevo enlace de cobro
               </button>
             ) : showForm ? (
               <form onSubmit={handleCreateLink} className="flex flex-col gap-3 w-full bg-gray-800 p-4 rounded-lg">
-                <label className="text-left text-sm text-gray-300">¿Cuánto quieres cobrar? (USDC)</label>
+                <label className="text-left text-sm text-gray-200">
+                  ¿Cuánto quieres cobrar? (USD)
+                </label>
                 <input
                   type="number"
+                  step="0.01"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="Ej: 10"
@@ -126,7 +129,7 @@ export default function Home() {
                   disabled={isPending}
                   className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition-colors disabled:bg-gray-500"
                 >
-                  {isPending ? 'Firmando...' : 'Generar Enlace'}
+                  {isPending ? 'Procesando...' : 'Generar Enlace'}
                 </button>
                 <button
                   type="button"
@@ -138,8 +141,8 @@ export default function Home() {
               </form>
             ) : (
               <div className="flex flex-col gap-3 w-full bg-gray-800 p-4 rounded-lg">
-                <p className="text-green-300 font-bold text-lg">¡Enlace de pago generado!</p>
-                <p className="text-sm text-gray-300 break-all bg-black p-2 rounded">{generatedLink}</p>
+                <p className="text-green-300 font-bold text-lg">¡Enlace listo!</p>
+                <p className="text-sm text-gray-200 break-all bg-black p-2 rounded">{generatedLink}</p>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(generatedLink || '');
@@ -175,6 +178,11 @@ export default function Home() {
             Conectar Billetera
           </button>
         )}
+
+        <footer className="mt-8 flex justify-center gap-6 text-xs text-gray-400">
+          <a href="/terms" className="hover:text-white underline">Términos</a>
+          <a href="/privacy" className="hover:text-white underline">Privacidad</a>
+        </footer>
       </div>
     </main>
   );
