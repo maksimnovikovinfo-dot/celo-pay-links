@@ -65,7 +65,7 @@ function PayPageContent() {
     
     if (chainId !== celo.id) {
       try { switchChain({ chainId: celo.id }); return; } 
-      catch (error) { alert("Cambia a Celo Mainnet en tu billetera."); return; }
+      catch (error) { alert("Cambia a la red Celo en tu billetera."); return; }
     }
 
     try {
@@ -84,7 +84,7 @@ function PayPageContent() {
       });
       
       setIsPaid(true);
-      alert(`¡Pago exitoso!\n\nHas enviado ${amount} USDC a ${to?.slice(0, 6)}...`);
+      alert(`¡Pago exitoso!\n\nHas enviado $${amount} USD`);
     } catch (error) {
       console.error(error);
       alert("Error al procesar el pago.");
@@ -92,14 +92,19 @@ function PayPageContent() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-gray-900 text-white">
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 bg-gray-900 text-white">
       <div className="text-center w-full max-w-md bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700">
+        <img 
+          src="/logo.png" 
+          alt="CeloPay Logo" 
+          className="w-16 h-16 mx-auto mb-4 rounded-2xl object-cover" 
+        />
         <h1 className="text-3xl font-bold mb-2 text-green-400">CeloPay Checkout</h1>
-        <p className="text-gray-400 mb-8">Pago seguro en la red Celo</p>
+        <p className="text-gray-400 mb-8">Pago seguro y al instante</p>
 
         <div className="bg-gray-900 p-4 rounded-lg mb-8">
           <p className="text-sm text-gray-400 mb-1">Total a pagar</p>
-          <p className="text-4xl font-bold text-white">{amount} <span className="text-lg text-green-400">USDC</span></p>
+          <p className="text-4xl font-bold text-white">${amount} <span className="text-lg text-green-400">USD</span></p>
         </div>
 
         {isPaid ? (
@@ -109,7 +114,6 @@ function PayPageContent() {
           </div>
         ) : isConnected ? (
           <div className="flex flex-col gap-4">
-            {/* Ocultamos la dirección si estamos en MiniPay */}
             {!isMiniPay && (
               <p className="text-green-300 font-mono bg-gray-700 p-2 rounded text-sm">
                 Pagando desde: {address?.slice(0, 6)}...{address?.slice(-4)}
@@ -120,9 +124,8 @@ function PayPageContent() {
               disabled={isPending}
               className="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-lg transition-colors text-lg w-full disabled:bg-gray-500"
             >
-              {isPending ? 'Procesando...' : `Pagar ${amount} USDC`}
+              {isPending ? 'Procesando...' : `Pagar $${amount} USD`}
             </button>
-            {/* Ocultamos el botón de desconectar si estamos en MiniPay */}
             {!isMiniPay && (
               <button
                 onClick={() => disconnect()}
@@ -140,6 +143,11 @@ function PayPageContent() {
             Conectar Billetera para Pagar
           </button>
         )}
+
+        <footer className="mt-8 flex justify-center gap-6 text-xs text-gray-400">
+          <a href="/terms" className="hover:text-white underline">Términos</a>
+          <a href="/privacy" className="hover:text-white underline">Privacidad</a>
+        </footer>
       </div>
     </main>
   );
