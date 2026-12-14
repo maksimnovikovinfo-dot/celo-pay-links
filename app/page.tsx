@@ -118,7 +118,7 @@ export default function Home() {
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   placeholder="Ej: 10"
-                  className="p-2 rounded text-black"
+                  className="p-2 rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600 focus:outline-none focus:border-green-400"
                   required
                 />
                 <button
