@@ -42,7 +42,6 @@ export default function Home() {
   const [generatedLink, setGeneratedLink] = useState<string | null>(null);
   const [isMiniPay, setIsMiniPay] = useState(false);
 
-  // Detectar si estamos dentro de MiniPay
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as any).ethereum?.isMiniPay) {
       setIsMiniPay(true);
@@ -86,16 +85,22 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-6 bg-gray-900 text-white">
       <div className="text-center w-full max-w-md">
+        <img 
+          src="/logo.png" 
+          alt="CeloPay Logo" 
+          className="w-24 h-24 mx-auto mb-4 rounded-3xl shadow-lg object-cover" 
+        />
         <h1 className="text-4xl font-bold mb-2 text-green-400">CeloPay Links</h1>
         <p className="text-lg mb-6 text-gray-400">Crea enlaces de pago en USDC en la red Celo.</p>
 
         {isConnected ? (
           <div className="flex flex-col items-center gap-4 w-full">
-            {/* Ocultamos la dirección si estamos en MiniPay */}
             {!isMiniPay && (
-              <p className="text-green-300 font-mono bg-gray-800 p-2 rounded text-sm">
-                Conectado: {address?.slice(0, 6)}...{address?.slice(-4)}
-              </p>
+              <>
+                <p className="text-green-300 font-mono bg-gray-800 p-2 rounded text-sm">
+                  Conectado: {address?.slice(0, 6)}...{address?.slice(-4)}
+                </p>
+              </>
             )}
 
             {!showForm && !generatedLink ? (
@@ -153,7 +158,6 @@ export default function Home() {
               </div>
             )}
 
-            {/* Ocultamos el botón de desconectar si estamos en MiniPay */}
             {!isMiniPay && (
               <button
                 onClick={() => disconnect()}
